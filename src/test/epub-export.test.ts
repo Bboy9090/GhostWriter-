@@ -33,7 +33,8 @@ describe('EPUB export', () => {
   it('uses a source-bound identifier and normalized modified timestamp', async () => {
     const archive = await JSZip.loadAsync(await createEpub(project))
     const opf = await archive.file('OEBPS/package.opf')!.async('string')
-    expect(opf).toContain('urn:uuid:proj_test')
+    expect(opf).toContain('bobbys-word-bench:project:proj_test')
+    expect(opf).not.toContain('urn:uuid:')
     expect(opf).toContain('2026-11-04T12:34:56Z')
   })
 })

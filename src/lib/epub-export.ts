@@ -23,7 +23,9 @@ function paragraphs(content: string): string {
 export async function createEpub(project: Pick<Project, 'id' | 'title' | 'content' | 'created' | 'modified'>): Promise<Uint8Array> {
   const zip = new JSZip()
   const title = project.title.trim() || 'Untitled Document'
-  const identifier = `urn:uuid:${project.id}`
+  // Stable per project so readers dedupe re-exports. Project ids are not UUIDs,
+  // so they must not be labeled urn:uuid (EPUBCheck OPF-085).
+  const identifier = `bobbys-word-bench:project:${project.id}`
   const modified = new Date(project.modified || project.created).toISOString().replace(/\.\d{3}Z$/, 'Z')
 
   zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' })
